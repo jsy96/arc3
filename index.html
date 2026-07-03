@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="format-detection" content="telephone=no">
+<title>ARC-AGI-3 · 25 游戏</title>
+<style>
+  html, body { margin: 0; padding: 0; height: 100%; background: #0e0e12; overflow: hidden; }
+  #game-canvas { display: block; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; touch-action: none; }
+  #icp-beian { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: block; text-align: center; font-size: 12px; line-height: 1.4; color: rgba(255,255,255,0.55); text-decoration: none; padding: 6px 0 calc(env(safe-area-inset-bottom, 0px) + 6px); pointer-events: auto; -webkit-tap-highlight-color: transparent; }
+  #icp-beian:active { color: rgba(255,255,255,0.85); }
+</style>
+</head>
+<body>
+<canvas id="game-canvas"></canvas>
+<a id="icp-beian" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">鄂ICP备2025092414号-2</a>
+<script src="shim.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
