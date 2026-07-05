@@ -21,7 +21,7 @@ h5/
 
 | 文件 | 作用 |
 |------|------|
-| `index.html` | 单页入口。引入 `shim.js` 后再引入 `app.js`；`<canvas id="game-canvas">` 全屏铺满，禁用缩放与默认手势（`touch-action: none`）。 |
+| `index.html` | 单页入口。引入 `shim.js` 后再引入 `app.js`；`<canvas id="game-canvas">` 全屏铺满，禁用缩放与默认手势（`touch-action: none`）。页面上还固定两个浮层链接：左上角「‹ 返回主页」指向 `https://www.leige.online/`，底部居中为 ICP 备案号。 |
 | `shim.js` | 适配层。在 `window.wx` 上实现微信小游戏用到的 API：`createCanvas` → 取 DOM canvas；`onTouchStart` → `touchstart` + `mousedown`（桌面调试）；`getSystemInfoSync` → `innerWidth/innerHeight/devicePixelRatio`；`getStorageSync/setStorageSync` → `localStorage`。 |
 | `app.js` | 已打包的产物，**自包含、不依赖外部源文件**。内含：`shared/palette.js`、`shared/arcengine.js`、25 个游戏（`ar25` `m0r0` `cn04` `cd82` `sp80` `sk48` `wa30` `tr87` `vc33` `tu93` `sc25` `ft09` `ka59` `sb26` `ls20` `tn36` `re86` `s5i5` `r11l` `su15` `g50t` `bp35` `lp85` `dc22` `lf52`）各自的 `sprites/levels/constants/game` 数据与逻辑，以及 `launcher.js` 启动入口。 |
 | `vercel.json` | 仅用于 Vercel。配置缓存头与安全响应头（见下文「vercel.json 做了什么」）。 |

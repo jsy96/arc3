@@ -11,10 +11,13 @@
   #game-canvas { display: block; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; touch-action: none; }
   #icp-beian { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: block; text-align: center; font-size: 12px; line-height: 1.4; color: rgba(255,255,255,0.55); text-decoration: none; padding: 6px 0 calc(env(safe-area-inset-bottom, 0px) + 6px); pointer-events: auto; -webkit-tap-highlight-color: transparent; }
   #icp-beian:active { color: rgba(255,255,255,0.85); }
+  #home-link { position: fixed; top: calc(env(safe-area-inset-top, 0px) + 8px); left: 8px; z-index: 10; display: inline-flex; align-items: center; gap: 4px; font-size: 13px; line-height: 1.4; color: rgba(255,255,255,0.6); text-decoration: none; padding: 6px 10px; border-radius: 999px; background: rgba(0,0,0,0.25); pointer-events: auto; -webkit-tap-highlight-color: transparent; backdrop-filter: blur(4px); }
+  #home-link:active { color: rgba(255,255,255,0.95); background: rgba(0,0,0,0.4); }
 </style>
 </head>
 <body>
 <canvas id="game-canvas"></canvas>
+<a id="home-link" href="https://www.leige.online/" target="_blank" rel="noopener noreferrer">‹ 返回主页</a>
 <a id="icp-beian" href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">鄂ICP备2025092414号-2</a>
 <script src="shim.js"></script>
 <script src="app.js"></script>
