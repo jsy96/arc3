@@ -17666,7 +17666,7 @@
         }
         for (const b of actionButtons()) {
           if (x >= b.x && x < b.x + b.w && y >= b.y && y < b.y + b.h) {
-            if (b.id === "reset") currentGame.full_reset();
+            if (b.id === "reset") currentSnap = currentGame.perform_action({ id: 0 }); // id 0 = GameAction.RESET: 重置当前关并重建快照
             else if (b.id === "menu") {
               saveCompleted(currentId);
               backToMenu();
