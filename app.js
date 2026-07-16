@@ -17582,6 +17582,21 @@
         for (const g of REGISTRY) loadCompleted(g.id);
         draw();
         wx.onTouchStart(onTouch);
+        setupKeyboard();
+      }
+      function setupKeyboard() {
+        const keyToDir = { ArrowUp: 1, ArrowDown: 2, ArrowLeft: 3, ArrowRight: 4 };
+        window.addEventListener("keydown", (e) => {
+          const dir = keyToDir[e.key];
+          if (dir == null) return;
+          if (mode !== "game") return;
+          e.preventDefault();
+          if (e.repeat) return;
+          if (currentSnap.state === "WIN" || currentSnap.state === "GAME_OVER") return;
+          currentSnap = currentGame.perform_action({ id: dir });
+          saveCompleted(currentId);
+          draw();
+        });
       }
       function startGame(id) {
         const entry = REGISTRY.find((g) => g.id === id);
@@ -17787,6 +17802,10 @@
             ctx.textAlign = "center";
             ctx.fillText(c.name, c.x + c.w / 2, c.y + c.h / 2);
           }
+          ctx.fillStyle = "#7a7a86";
+          ctx.font = "12px monospace";
+          ctx.textAlign = "right";
+          ctx.fillText("v1.0.260716", L.screenW - L.sideMargin, L.hudTop + L.hudH / 2);
           ctx.textAlign = "left";
         } else {
           ctx.fillStyle = "#e8e8e8";
